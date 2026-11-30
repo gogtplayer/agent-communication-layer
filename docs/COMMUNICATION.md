@@ -1,0 +1,8 @@
+# Communication and context
+L0 machine events: zero incremental LLM calls for heartbeat, ACK, quota snapshot, routing and state changes. L1 structured dispatch/status: suggested 50–200 tokens when read by a model. L2 thin handoff: suggested 200–800 tokens; include objective, changed artifacts, validation, blockers and next action. L3 deep discussion: explicit reason and budget; default maximum two rounds before escalation. Limits are starting hypotheses, not hard truncation of safety-critical information.
+## Pull-first contract
+Send task ID, spec reference, role, acceptance criteria reference, immutable base revision, authorized scope and budget. Agent retrieves only needed skills/files/diffs. Do not broadcast transcripts or repeat summaries. Raw evidence stays available; summaries never replace authoritative specifications. Shared knowledge does not mean shared session history.
+## Artifact handoff
+Output event links to commit, test evidence and report; gateway checks existence, schema and state. Reviewer independently checks requirements and tests. No model call for deterministic validation. Route to orchestrator only on conflict, risk, failure or policy exception. Use local summarizer only when quality verified; keep sources and redact sensitive data.
+## Message controls
+Unique event IDs, task IDs, correlation/causation IDs, schema versions, timestamps, idempotency keys. Restrict recipients by role, cap message size, validate references and avoid automatic ACK conversations. No polling by LLM. Event batching and quiet periods for noncritical status. No unsupervised arbitrary instructions from worker artifacts.
